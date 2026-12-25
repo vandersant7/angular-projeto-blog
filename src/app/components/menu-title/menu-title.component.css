@@ -1,5 +1,6 @@
 .menu__title__container {
-  color: white;
+  color: var(--color-text);
+  padding: 0 20px;
 }
 
 .menu__title__container > h1 {

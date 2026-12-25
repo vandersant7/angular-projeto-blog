@@ -13,9 +13,13 @@
 
 .container__not-found > p {
   margin-top: 15px;
-  color: grey;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
 }
 
 .container__not-found > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   margin-top: 25px;
 }

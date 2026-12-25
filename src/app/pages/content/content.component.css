@@ -8,14 +8,19 @@
 }
 
 .content__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   margin-bottom: 20px;
+  align-self: flex-start;
 }
 
 .content__cover > img {
-  border: 3px solid gray;
+  display: block;
+  border: 3px solid var(--color-border);
   border-radius: 5px;
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
@@ -23,9 +28,9 @@
   align-self: flex-start;
   margin-top: 15px;
   padding: 4px 10px;
-  border: 1px solid grey;
+  border: 1px solid var(--color-border);
   border-radius: 999px;
-  color: grey;
+  color: var(--color-text-muted);
   font-size: 0.85rem;
 }
 
@@ -35,7 +40,8 @@
 
 .content__meta {
   margin-top: 10px;
-  color: grey;
+  color: var(--color-text-muted);
+  line-height: 1.6;
 }
 
 .content__tag {
@@ -45,6 +51,7 @@
 .content__body {
   margin-top: 20px;
   line-height: 1.6;
+  overflow-wrap: break-word;
 }
 
 .content__body ::ng-deep p,
@@ -64,11 +71,23 @@
   margin-left: 20px;
 }
 
+.content__body ::ng-deep blockquote {
+  padding-left: 15px;
+  border-left: 3px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
 .content__body ::ng-deep pre {
   overflow-x: auto;
   padding: 15px;
-  border: 1px solid gray;
+  border: 1px solid var(--color-border);
   border-radius: 5px;
+  background-color: var(--color-surface);
+}
+
+.content__body ::ng-deep img {
+  max-width: 100%;
+  height: auto;
 }
 
 .content__related {
