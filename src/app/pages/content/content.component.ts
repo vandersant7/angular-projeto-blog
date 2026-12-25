@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { dataFake } from '../../data/dataFake';
+import { PostRepository } from '../../content/post-repository';
 
 @Component({
   selector: 'app-content',
@@ -12,22 +12,24 @@ export class ContentComponent implements OnInit {
   contentTitle: string = '';
   contentDescription: string = '';
 
-  private id: string | null = '0';
-
-  constructor(private route: ActivatedRoute) {}
+  constructor(
+    private route: ActivatedRoute,
+    private posts: PostRepository,
+  ) {}
 
   ngOnInit(): void {
-    this.route.paramMap.subscribe( value =>
-      this.id = value.get("id")
-    )
-    this.setVavluesToComponent(this.id)
+    this.route.paramMap.subscribe((value) =>
+      this.setValuesToComponent(value.get('id')),
+    );
   }
 
-  setVavluesToComponent(id: string | null) {
-    const result = dataFake.filter((article) => article.id === id)[0];
+  setValuesToComponent(id: string | null) {
+    // Slug inexistente (inclusive os ids numéricos antigos) não quebra a
+    // página: os campos ficam vazios. A página 404 é a Etapa 3.
+    const post = id ? this.posts.getBySlug(id) : undefined;
 
-    this.contentTitle = result.title;
-    this.contentDescription = result.description;
-    this.photoCover = result.photoCover;
+    this.contentTitle = post?.title ?? '';
+    this.contentDescription = post?.description ?? '';
+    this.photoCover = post?.cover ?? '';
   }
 }
