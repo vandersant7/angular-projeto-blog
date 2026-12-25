@@ -13,6 +13,12 @@
  * (padrão: http://localhost:4000, para desenvolvimento local).
  * Em produção, defina SITE_URL com o domínio público do blog.
  *
+ * Para os testes (tests/build-content.test.mjs), os diretórios podem ser
+ * sobrescritos sem tocar no conteúdo real:
+ *   CONTENT_POSTS_DIR   pasta dos arquivos .md (padrão: content/posts)
+ *   CONTENT_OUTPUT_DIR  pasta das saídas geradas (padrão: caminhos do projeto)
+ *   CONTENT_ASSETS_DIR  raiz onde a capa é procurada (padrão: src)
+ *
  * Qualquer post inválido faz o script sair com erro e mensagem clara,
  * para o build falhar em vez de publicar conteúdo quebrado.
  */
@@ -30,11 +36,21 @@ import remarkRehype from 'remark-rehype';
 import { unified } from 'unified';
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const postsDir = join(rootDir, 'content', 'posts');
-const generatedTsPath = join(rootDir, 'src', 'app', 'content', 'posts.generated.ts');
-const routesPath = join(rootDir, 'routes.txt');
-const sitemapPath = join(rootDir, 'src', 'sitemap.xml');
-const robotsPath = join(rootDir, 'src', 'robots.txt');
+const postsDir = process.env.CONTENT_POSTS_DIR
+  ? resolve(process.env.CONTENT_POSTS_DIR)
+  : join(rootDir, 'content', 'posts');
+const assetsDir = process.env.CONTENT_ASSETS_DIR
+  ? resolve(process.env.CONTENT_ASSETS_DIR)
+  : join(rootDir, 'src');
+const outputDir = process.env.CONTENT_OUTPUT_DIR
+  ? resolve(process.env.CONTENT_OUTPUT_DIR)
+  : null;
+const generatedTsPath = outputDir
+  ? join(outputDir, 'posts.generated.ts')
+  : join(rootDir, 'src', 'app', 'content', 'posts.generated.ts');
+const routesPath = outputDir ? join(outputDir, 'routes.txt') : join(rootDir, 'routes.txt');
+const sitemapPath = outputDir ? join(outputDir, 'sitemap.xml') : join(rootDir, 'src', 'sitemap.xml');
+const robotsPath = outputDir ? join(outputDir, 'robots.txt') : join(rootDir, 'src', 'robots.txt');
 
 const siteUrl = (process.env.SITE_URL ?? 'http://localhost:4000').replace(/\/+$/, '');
 
@@ -134,8 +150,8 @@ function validatePost(fileName, data, body, errors) {
   if (typeof data.cover === 'string' && data.cover.trim() !== '') {
     if (!COVER_PATH.test(data.cover) || data.cover.includes('..')) {
       fail(`"cover" deve ser caminho local assets/covers/... (sem hotlink): "${data.cover}"`);
-    } else if (!existsSync(join(rootDir, 'src', data.cover))) {
-      fail(`capa não encontrada em src/${data.cover}`);
+    } else if (!existsSync(join(assetsDir, data.cover))) {
+      fail(`capa não encontrada: ${data.cover}`);
     }
   }
 
@@ -309,6 +325,8 @@ Sitemap: ${siteUrl}/sitemap.xml
 `;
 
   await mkdir(dirname(generatedTsPath), { recursive: true });
+  await mkdir(dirname(routesPath), { recursive: true });
+  await mkdir(dirname(sitemapPath), { recursive: true });
   await writeFile(generatedTsPath, generatedTs, 'utf8');
   await writeFile(routesPath, `${routes.join('\n')}\n`, 'utf8');
   await writeFile(sitemapPath, sitemap, 'utf8');

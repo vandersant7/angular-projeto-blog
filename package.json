@@ -8,9 +8,12 @@
     "prebuild": "node scripts/build-content.mjs",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test",
-    "serve:ssr:projeto-blog": "node dist/projeto-blog/server/server.mjs",
-    "content:build": "node scripts/build-content.mjs"
+    "content:build": "node scripts/build-content.mjs",
+    "test:content": "node --test tests/*.test.mjs",
+    "pretest:unit": "node scripts/build-content.mjs",
+    "test:unit": "ng test --watch=false --browsers=ChromeHeadlessNoSandbox",
+    "test": "npm run test:content && npm run test:unit",
+    "serve:ssr:projeto-blog": "node dist/projeto-blog/server/server.mjs"
   },
   "private": true,
   "dependencies": {
