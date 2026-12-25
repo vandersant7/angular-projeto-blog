@@ -14,7 +14,7 @@
   }
 }
 
-.big-card__title > h1 {
+.big-card__title > h2 {
   margin-top: .9375rem;
   font-size: 1.25rem;
 
@@ -33,9 +33,10 @@
 }
 }
 
-.big-card__picture > img {
+.big-card__picture img {
   width: 100%;
   min-width: 350px;
+  height: auto;
   object-fit: cover;
 
   @media (max-width: 576px) {

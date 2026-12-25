@@ -1,28 +1,80 @@
 .container__content {
-  margin-top: 20px;
-  width: 100%;
-  height: 100%;
-  height: 100vh;
+  margin: 20px auto;
+  width: min(100%, 760px);
+  padding: 0 20px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
 }
 
-
+.content__back {
+  margin-bottom: 20px;
+}
 
 .content__cover > img {
   border: 3px solid gray;
   border-radius: 5px;
-  width: 500px;
-  min-width: 500px;
-  height: 300px;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
 }
 
-.content__description {
+.content__example-badge {
+  align-self: flex-start;
+  margin-top: 15px;
+  padding: 4px 10px;
+  border: 1px solid grey;
+  border-radius: 999px;
+  color: grey;
+  font-size: 0.85rem;
+}
+
+.content__title {
   margin-top: 15px;
 }
 
-.content__description > p {
-  margin-top: 20px;
+.content__meta {
+  margin-top: 10px;
   color: grey;
+}
+
+.content__tag {
+  margin-left: 8px;
+}
+
+.content__body {
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+.content__body ::ng-deep p,
+.content__body ::ng-deep ul,
+.content__body ::ng-deep ol,
+.content__body ::ng-deep blockquote,
+.content__body ::ng-deep pre {
+  margin-top: 15px;
+}
+
+.content__body ::ng-deep h2,
+.content__body ::ng-deep h3 {
+  margin-top: 25px;
+}
+
+.content__body ::ng-deep li {
+  margin-left: 20px;
+}
+
+.content__body ::ng-deep pre {
+  overflow-x: auto;
+  padding: 15px;
+  border: 1px solid gray;
+  border-radius: 5px;
+}
+
+.content__related {
+  margin-top: 40px;
+}
+
+.content__related > h2 {
+  margin-bottom: 20px;
 }

@@ -10,4 +10,8 @@
   }
 }
 
-
+.articles__empty {
+  margin-top: 40px;
+  text-align: center;
+  color: grey;
+}
