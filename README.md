@@ -19,6 +19,16 @@ Repositório: https://github.com/vandersant7/angular-projeto-blog
 > a própria estrutura do blog. Ele sai do ar quando o primeiro post real for
 > publicado.
 
+## Prévia
+
+Home em desktop:
+
+![Home do Entre Código e IA em desktop](docs/images/home-desktop.png)
+
+Home em mobile:
+
+<img src="docs/images/home-mobile.png" alt="Home do Entre Código e IA em mobile" width="390" />
+
 ## Stack
 
 - Angular 17 (SSR com Express e prerender da home, de cada post e da 404)

@@ -1,5 +1,5 @@
 <app-menu-title />
-<div class="container__articles" *ngIf="featured; else emptyState">
+<div class="container__articles" id="destaque" *ngIf="featured; else emptyState">
   <div class="articles__main">
     <app-big-card [post]="featured" />
   </div>
