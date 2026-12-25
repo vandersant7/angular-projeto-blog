@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 import type { Post } from '../../content/post.model';
 import { PostRepository } from '../../content/post-repository';
+import { SeoService } from '../../seo.service';
 
 /** Nomes de exibição dos autores conhecidos; usuários são etapa futura. */
 const AUTHOR_NAMES: Record<string, string> = {
@@ -21,13 +22,14 @@ const AUTHOR_NAMES: Record<string, string> = {
   templateUrl: './content.component.html',
   styleUrl: './content.component.css',
 })
-export class PostComponent implements OnInit {
+export class PostComponent implements OnInit, OnDestroy {
   post: Post | undefined;
   related: Post[] = [];
 
   constructor(
     private route: ActivatedRoute,
     private posts: PostRepository,
+    private seo: SeoService,
   ) {}
 
   ngOnInit(): void {
@@ -35,7 +37,16 @@ export class PostComponent implements OnInit {
       const slug = params.get('slug');
       this.post = slug ? this.posts.getBySlug(slug) : undefined;
       this.related = this.post ? this.posts.getRelated(this.post.slug) : [];
+      if (this.post) {
+        this.seo.setPost(this.post, this.authorName);
+      } else {
+        this.seo.setNotFound();
+      }
     });
+  }
+
+  ngOnDestroy(): void {
+    this.seo.clearArticle();
   }
 
   get authorName(): string {
