@@ -9,6 +9,8 @@ import { BigCardComponent } from './components/big-card/big-card.component';
 import { SmallCardComponent } from './components/small-card/small-card.component';
 import { HomeComponent } from './pages/home/home.component';
 import { ContentComponent } from './pages/content/content.component';
+import { MarkdownPostRepository } from './content/markdown-post-repository';
+import { PostRepository } from './content/post-repository';
 
 @NgModule({
   declarations: [
@@ -25,7 +27,8 @@ import { ContentComponent } from './pages/content/content.component';
     AppRoutingModule
   ],
   providers: [
-    provideClientHydration()
+    provideClientHydration(),
+    { provide: PostRepository, useClass: MarkdownPostRepository }
   ],
   bootstrap: [AppComponent]
 })
