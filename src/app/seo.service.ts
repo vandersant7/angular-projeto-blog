@@ -4,9 +4,10 @@ import { Meta, Title } from '@angular/platform-browser';
 
 import type { Post } from './content/post.model';
 
-/** Título e descrição padrão do blog (nome ainda o do layout original). */
-export const BLOG_TITLE = 'Marvel Blog';
-export const BLOG_DESCRIPTION = 'Artigos e novidades do Marvel Blog.';
+/** Título e descrição padrão do blog. */
+export const BLOG_TITLE = 'Entre Código e IA';
+export const BLOG_DESCRIPTION =
+  'Tecnologia, linguagens de programação, frameworks e novidades de IA, sem hype.';
 
 const JSON_LD_ID = 'post-json-ld';
 
@@ -57,6 +58,7 @@ export class SeoService {
     this.title.setTitle(pageTitle);
     this.meta.updateTag({ name: 'description', content: BLOG_DESCRIPTION });
     this.meta.updateTag({ name: 'robots', content: 'noindex, follow' });
+    this.meta.updateTag({ property: 'og:site_name', content: BLOG_TITLE });
     this.meta.updateTag({ property: 'og:title', content: pageTitle });
     this.meta.updateTag({
       property: 'og:description',
@@ -79,6 +81,7 @@ export class SeoService {
     image?: string,
   ): void {
     this.meta.updateTag({ name: 'description', content: description });
+    this.meta.updateTag({ property: 'og:site_name', content: BLOG_TITLE });
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({ property: 'og:title', content: pageTitle });
     this.meta.updateTag({ property: 'og:description', content: description });

@@ -1,7 +1,11 @@
-# Marvel Blog
+# Entre Código e IA
 
-Blog pessoal de [Evandro Santos](https://github.com/vandersant7), feito em
-Angular 17 com renderização no servidor (SSR) e prerender das rotas.
+Linguagens, frameworks e novidades de IA, sem hype.
+
+Blog pessoal de tecnologia de [Evandro Santos](https://github.com/vandersant7)
+sobre linguagens de programação, frameworks, inteligência artificial e
+novidades de IA, feito em Angular 17 com renderização no servidor (SSR) e
+prerender das rotas.
 
 O conteúdo não fica em banco de dados nem em código: cada post é um arquivo
 Markdown em `content/posts/`, que é a fonte da verdade do blog. No build, um
