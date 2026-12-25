@@ -40,3 +40,9 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Conteúdo gerado do Markdown (scripts/build-content.mjs)
+/src/app/content/posts.generated.ts
+/routes.txt
+/src/sitemap.xml
+/src/robots.txt

@@ -1,19 +1,43 @@
-<div class="container__content">
+<article class="container__content" *ngIf="post; else notFound">
+  <a class="content__back" [routerLink]="['/']">&lt;&lt; VOLTAR</a>
 
   <div class="content__cover">
     <img
-      src="{{ photoCover }}"
-      alt=""
+      [src]="'/' + post.cover"
+      [alt]="post.coverAlt"
+      width="1200"
+      height="675"
     />
   </div>
+
+  <p class="content__example-badge" *ngIf="post.example">Post de exemplo</p>
+
   <div class="content__title">
-    <h1> {{ contentTitle }} </h1>
+    <h1>{{ post.title }}</h1>
     <hr />
   </div>
-  <div class="content__description">
-    <p>
-     {{ contentDescription }}
-    </p>
-    <a [routerLink]="['']"> << VOLTAR </a>
-  </div>
-</div>
+
+  <p class="content__meta">
+    Por {{ authorName }} · {{ publishedLabel }} ·
+    {{ post.readingMinutes }} min de leitura
+    <ng-container *ngIf="updatedLabel">
+      · atualizado em {{ updatedLabel }}
+    </ng-container>
+  </p>
+
+  <p class="content__meta">
+    {{ post.category }}
+    <span class="content__tag" *ngFor="let tag of post.tags">#{{ tag }}</span>
+  </p>
+
+  <div class="content__body" [innerHTML]="post.html"></div>
+
+  <section class="content__related" *ngIf="related.length > 0">
+    <h2>Posts relacionados</h2>
+    <app-small-card *ngFor="let relatedPost of related" [post]="relatedPost" />
+  </section>
+</article>
+
+<ng-template #notFound>
+  <app-not-found />
+</ng-template>

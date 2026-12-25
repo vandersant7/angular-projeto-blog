@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - feat/markdown-content-ssr
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Gerar conteúdo a partir do Markdown
+        run: npm run content:build
+
+      - name: Testes do pipeline de conteúdo
+        run: npm run test:content
+
+      - name: Testes unitários
+        run: |
+          echo "CHROME_BIN=$(which google-chrome)" >> "$GITHUB_ENV"
+          npm run test:unit
+
+      - name: Build de produção com prerender
+        run: npm run build

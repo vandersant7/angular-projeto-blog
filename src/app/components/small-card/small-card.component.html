@@ -1,16 +1,20 @@
-<div class="container__small-card">
+<article class="container__small-card">
   <div class="container__small-card-content">
     <div class="small-card__picture">
-      <img
-        src="{{ photoCover }}"
-        alt=""
-      />
+      <a [routerLink]="['/posts', post.slug]">
+        <img
+          [src]="'/' + post.cover"
+          [alt]="post.coverAlt"
+          width="400"
+          height="300"
+        />
+      </a>
     </div>
     <div class="small-card__title">
-      <h1><a [routerLink]="['content', Id]">{{ cardTitle }}</a></h1>
+      <h2><a [routerLink]="['/posts', post.slug]">{{ post.title }}</a></h2>
     </div>
   </div>
   <div class="container__small-card__separator">
     <hr />
   </div>
-</div>
+</article>
